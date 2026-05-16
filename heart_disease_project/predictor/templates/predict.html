@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Predictor</title>
+    <!-- Import a modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5; /* Modern Indigo */
+            --primary-hover: #4338CA;
+            --bg-color: #F3F4F6; /* Soft Gray */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Create a 2-column grid for the inputs */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Make it 1-column on mobile phones */
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background-color: #F9FAFB;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .error {
+            background-color: #FEE2E2;
+            color: #B91C1C;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Heart Disease Risk Assessment</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="grid-container">
+                <div class="form-group"><label>Age</label> <input type="number" step="any" name="age" placeholder="e.g. 45" required></div>
+                <div class="form-group"><label>Sex (1 = Male, 0 = Female)</label> <input type="number" step="any" name="sex" placeholder="0 or 1" required></div>
+                <div class="form-group"><label>Chest Pain Type (0-4)</label> <input type="number" step="any" name="cp" placeholder="e.g. 2" required></div>
+                <div class="form-group"><label>Resting Blood Pressure</label> <input type="number" step="any" name="trestbps" placeholder="e.g. 120" required></div>
+                <div class="form-group"><label>Cholesterol (mg/dl)</label> <input type="number" step="any" name="chol" placeholder="e.g. 200" required></div>
+                <div class="form-group"><label>Fasting Blood Sugar > 120 (0 or 1)</label> <input type="number" step="any" name="fbs" placeholder="0 or 1" required></div>
+                <div class="form-group"><label>Resting ECG Results (0-2)</label> <input type="number" step="any" name="restecg" placeholder="e.g. 1" required></div>
+                <div class="form-group"><label>Max Heart Rate (thalach)</label> <input type="number" step="any" name="thalach" placeholder="e.g. 150" required></div>
+                <div class="form-group"><label>Exercise Induced Angina (0 or 1)</label> <input type="number" step="any" name="exang" placeholder="0 or 1" required></div>
+                <div class="form-group"><label>ST Depression (Oldpeak)</label> <input type="number" step="any" name="oldpeak" placeholder="e.g. 1.5" required></div>
+                <div class="form-group"><label>Slope of ST Segment (0-2)</label> <input type="number" step="any" name="slope" placeholder="e.g. 1" required></div>
+                <div class="form-group"><label>Major Vessels (0-4)</label> <input type="number" step="any" name="ca" placeholder="e.g. 0" required></div>
+                <div class="form-group" style="grid-column: 1 / -1;"><label>Thalassemia (1 = Normal, 2 = Fixed, 3 = Reversable)</label> <input type="number" step="any" name="thal" placeholder="e.g. 3" required></div>
+            </div>
+
+            <button type="submit">Analyze Patient Data</button>
+        </form>
+    </div>
+</body>
+</html>
